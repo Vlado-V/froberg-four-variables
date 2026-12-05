@@ -1,5 +1,5 @@
-name: Palomar full preflight
-run-name: Palomar full preflight ${{ inputs.request_id }}
+name: Palomar full preflight on 32 GiB Namespace
+run-name: Palomar full preflight on 32 GiB Namespace ${{ inputs.request_id }}
 
 on:
   workflow_dispatch:
@@ -17,9 +17,9 @@ jobs:
     uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@c24b5f1d249c7ada417b13c4875b126a40b693eb
     with:
       repository: ${{ github.repository }}
-      commit: ${{ github.sha }}
+      commit: 255230722f3e8cb60f96525d80324a3a09ad1d80
       pipeline_commit: c24b5f1d249c7ada417b13c4875b126a40b693eb
       request_id: ${{ inputs.request_id }}
       mode: full
-      execution_profile: palomar-standard-v1
+      execution_profile: palomar-namespace-16x32-v1
       options: '{"comparator_config_path":"comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'
