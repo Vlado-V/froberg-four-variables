@@ -39,8 +39,7 @@ forms. [Point range](FrobergFour/Mixed/PointRange.lean) · [Regular-annihilator 
 - `FrobergFourChallenge.main_result` is the declaration selected for comparison.
   The Challenge states Theorem 1.1 and the Solution supplies its proof.
   [Challenge.lean](Challenge.lean) · [Solution.lean](Solution.lean) · [comparator.json](comparator.json)
-- The formalization notes explain the revised Appendix B.2 hypothesis and the
-  Lean proof of the three-variable input. [LEAN_ERRATA.md](LEAN_ERRATA.md)
+- The formalization notes explain the Lean proof of the three-variable input. [LEAN_ERRATA.md](LEAN_ERRATA.md)
 
 ## Build and compare
 
