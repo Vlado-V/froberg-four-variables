@@ -12,7 +12,7 @@ public import Mathlib.RingTheory.MvPolynomial.Localization
 coefficients. Each incidence equation solves for one coefficient variable.
 Consequently the universal incidence ring is a polynomial ring and its
 nonempty generic fibre is integral. This applies to the affine charts of the
-generic point schemes in Lemmas 3.1 and 5.2. -/
+generic point schemes in Lemmas 3.1 and 5.1. -/
 
 @[expose] public section
 

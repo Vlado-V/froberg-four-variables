@@ -6,11 +6,10 @@ public import Mathlib.LinearAlgebra.Matrix.Rank
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 
 /-!
-# The actual cubic Toeplitz presentation
+# The cubic Toeplitz presentation
 
-This is the matrix in equation (3.1) of the manuscript.  Its cokernel is
-defined from the polynomial matrix itself.  The two triangular maximal minors
-are computed without an assumed presentation or rank certificate.
+The polynomial matrix presents the module `T_p`. Its leading and trailing
+maximal minors are triangular, with determinants `x₀ ^ p` and `x₃ ^ p`.
 -/
 
 @[expose] public section
@@ -37,7 +36,7 @@ def presentation (p : ℕ) :
     (Fin (p + 3) → Ring K) →ₗ[Ring K] (Fin p → Ring K) :=
   (matrix K p).mulVecLin
 
-/-- The manuscript's module `T_p`, as an actual polynomial-module cokernel. -/
+/-- The cokernel `T_p` of the cubic Toeplitz presentation. -/
 abbrev Module (p : ℕ) :=
   (Fin p → Ring K) ⧸ LinearMap.range (presentation K p)
 

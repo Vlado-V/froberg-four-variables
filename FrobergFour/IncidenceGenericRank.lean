@@ -2,7 +2,7 @@ module
 
 public import FrobergFour.IncidenceTranscendence
 
-/- Reused from the earlier equal-degree Fröberg development by Vlado Vojdanovski. -/
+/- Author: Vlado Vojdanovski -/
 
 @[expose] public section
 

@@ -3,7 +3,7 @@ module
 public import FrobergFour.Mixed.ShiftedMatrixCoefficients
 public import FrobergFour.Mixed.CoordinateSection
 
-/-! Raising one column of the rectangular cross block in Appendix B.2. -/
+/-! Raising the degree of one column of the rectangular cross block. -/
 
 @[expose] public section
 

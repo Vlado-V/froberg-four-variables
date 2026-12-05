@@ -6,7 +6,7 @@ public import Mathlib.LinearAlgebra.Dimension.Constructions
 public import Mathlib.Tactic
 
 /-!
-Concrete Schur charts for the alternating-rank incidence of Section 4.
+Schur charts for rank conditions on alternating matrices.
 
 The matrix statements are over an arbitrary commutative ring. Over a field,
 the rank condition on a chart with an invertible `(n-3)`-square block is

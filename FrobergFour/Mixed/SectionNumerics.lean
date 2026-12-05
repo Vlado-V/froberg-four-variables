@@ -47,7 +47,7 @@ private theorem twice_centeredMoment (e : ℕ → ℚ) (u : ℕ) :
       rw [Nat.cast_sub hle]
       ring
 
-/-- The inequality of Lemma 5.3. The first differences increase toward the
+/-- The inequality of Lemma 5.2. The first differences increase toward the
 center in the sense that `e i ≤ e j` whenever `i ≤ j ≤ ρ-i`. -/
 theorem surface_ci_hilbert_bound {ρ u : ℕ} {e : ℕ → ℚ}
     (hu : u ≤ ρ) (hmono : ∀ i j, i ≤ j → i + j ≤ ρ → e i ≤ e j) :
@@ -78,7 +78,7 @@ theorem surface_ci_hilbert_bound {ρ u : ℕ} {e : ℕ → ℚ}
   simp only [sub_mul, Finset.sum_sub_distrib, mul_assoc, ← Finset.mul_sum] at hmoment ⊢
   linarith only [hmoment]
 
-/-- The equality of Lemma 5.3, once the section has reached its length. -/
+/-- The equality of Lemma 5.2, once the section has reached its length. -/
 theorem surface_ci_hilbert_stable {ρ t : ℕ} {e : ℕ → ℚ} (ht : ρ ≤ t)
     (hsym : ∀ i ≤ ρ, e (ρ - i) = e i) (hsupp : ∀ i > ρ, e i = 0) :
     surfaceCIHilbert e t =
@@ -186,7 +186,7 @@ theorem ci_section_hilbert_one {a b : ℕ} (ha : 2 ≤ a) (hb : 2 ≤ b) :
   have h1 : ciSectionDifference a b 1 = 2 := by unfold ciSectionDifference ciSectionSocle; omega
   norm_num [planeSectionHilbert, Finset.sum_range_succ, h0, h1]
 
-/-- The two estimates of Lemma 5.3 with the complete-intersection dimensions. -/
+/-- The two estimates of Lemma 5.2 with the complete-intersection dimensions. -/
 theorem ci_section_hilbert_moments {a b : ℕ} (ha : 0 < a) (hb : 0 < b) :
     (∀ u ≤ ciSectionSocle a b,
       2 * surfaceCIHilbert (fun i => ciSectionDifference a b i) u ≤
@@ -239,7 +239,7 @@ private theorem ciSectionDifference_normalized {a b i j : ℕ} (hij : i ≤ j) :
     · simpa only [mul_comm] using mul_le_mul_of_nonneg_left hEfirst hi
     · exact (mul_le_mul_of_nonneg_right hiQ hE).trans (mul_le_mul_of_nonneg_left hD hj)
 
-/-- The adjacent-degree ratio bound from Appendix A.1 in the plane
+/-- The adjacent-degree ratio bound from Lemma A.1 in the plane
 complete-intersection case used in Section 5. -/
 theorem ci_section_previous_ratio {a b v : ℕ} (hv : 1 ≤ v) :
     (v : ℚ) * planeSectionHilbert (fun i => ciSectionDifference a b i) v ≤
@@ -332,7 +332,7 @@ private theorem plane_section_excess_of_volume {a b t y n : ℕ} {ys : ℕ → �
   change ((y : ℚ) + 2) * ((a : ℚ) * b + z') ≤ 2 * (surfaceCIHilbert e t - z) at hvol
   linarith only [hsum, hV, hvol]
 
-/-- The plane-deformation numerical condition in the range of Lemma 5.2. -/
+/-- The numerical condition for plane deformation in the two-equation case of Lemma 5.1. -/
 theorem plane_section_excess {a b t y n : ℕ} {ys : ℕ → ℕ} {z z' : ℚ}
     (ha : 0 < a) (hb : 0 < b) (ht : ciSectionSocle a b ≤ t)
     (hy : ∀ i < n, ys i ≤ y) (hρ : y ≤ ciSectionSocle a b)

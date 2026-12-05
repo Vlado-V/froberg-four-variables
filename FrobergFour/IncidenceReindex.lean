@@ -3,7 +3,7 @@ module
 public import FrobergFour.IncidenceGenericRank
 public import Mathlib.Data.Sym.Sym2
 
-/- Reused from the earlier equal-degree Fröberg development by Vlado Vojdanovski. -/
+/- Author: Vlado Vojdanovski -/
 
 @[expose] public section
 

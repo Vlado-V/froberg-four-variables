@@ -3,7 +3,7 @@ module
 public import FrobergFour.Mixed.KoszulPairBridge
 public import FrobergFour.Mixed.PfaffianResidueRank
 
-/-! The point-evaluation factorization of the first variation in Appendix B.1. -/
+/-! The point-evaluation factorization of the first variation in Lemma B.1. -/
 
 @[expose] public section
 
@@ -36,7 +36,7 @@ def chartRelationEvaluation (A : Poly K n →ₐ[K] E)
     (f : (i : Fin r) → Forms K n (d i)) (t : ℕ) (x : (multiplication f t).ker) (i : Fin r) :
     chartRelationEvaluation A f t x i = A (x.val i).val := rfl
 
-/-- The point values of genuine relations, denoted `U` in Appendix B.1. -/
+/-- The point values of genuine relations, denoted `U` in Lemma B.1. -/
 abbrev ChartRelationImage (A : Poly K n →ₐ[K] E)
     (f : (i : Fin r) → Forms K n (d i)) (t : ℕ) : Submodule K (Fin r → E) :=
   (chartRelationEvaluation A f t).range
@@ -203,7 +203,7 @@ abbrev ChartResidueSubspace (A : Poly K n →ₐ[K] E) (d : Fin r → ℕ)
 
 /-- Independent perturbations of all homogeneous coefficients give one of the
 two required generic vanishings. The subspace and kernel inputs are the
-conormal and relation calculations of Appendix B.1. -/
+conormal and relation calculations of Lemma B.1. -/
 theorem generic_vanish_of_conormal [CharZero K] [FiniteDimensional K E]
     (A : Poly K n →ₐ[K] E) (l : Forms K n 1) (hl : A l.val = 1)
     (f : (i : Fin r) → Forms K n (d i)) (t : ℕ)

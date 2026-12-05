@@ -8,7 +8,7 @@ public import FrobergFour.Mixed.EarlyDualPi
 public import FrobergFour.Mixed.GenericFibre
 import Lean.Elab.Tactic.Omega
 
-/-! Appendix A.2 for the actual generic mixed-degree tuple. -/
+/-! Proposition A.2 for the generic mixed-degree tuple. -/
 
 @[expose] public section
 
@@ -136,7 +136,7 @@ end Directions
 
 open FrobergFour.GenericCovector
 
-/-- Generic multiplication in Appendix A.2 attains maximal rank in its
+/-- Generic multiplication in Proposition A.2 attains maximal rank in its
 actual homogeneous quotient. Degrees above the target have zero source. -/
 theorem genericHilbertFunction_early {d : Fin r → ℕ} (a : ℕ)
     (ha : ∀ i, a ≤ d i) (ht : t ≤ 2 * a - 3) :

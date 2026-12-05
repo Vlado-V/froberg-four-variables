@@ -11,7 +11,6 @@ public import Mathlib.RingTheory.Localization.FractionRing
 
 These identities implement the kernel differentiation in Appendix A.
 The coefficient partials are derivations of the fraction field.
-The proof is adapted from the earlier equal-degree Fröberg formalization.
 -/
 
 @[expose] public section
@@ -82,7 +81,8 @@ theorem vecMul_derivation_mulVec_eq_zero [Fintype m] [Fintype n]
   rw [dotProduct_mulVec, hφ, zero_dotProduct, dotProduct_neg] at h
   exact neg_eq_zero.mp h.symm
 
-/-- All three identities in Lemma 2.3, for arbitrary finite coordinate sets. -/
+/-- Differentiating the left and right kernel equations gives the two product
+identities and the vanishing of the derivative pairing. -/
 theorem derivation_kernel_identities [Fintype m] [Fintype n]
     (D : Derivation k K K) (A : Matrix m n K) (v : n → K) (φ : m → K)
     (hv : A *ᵥ v = 0) (hφ : φ ᵥ* A = 0) :

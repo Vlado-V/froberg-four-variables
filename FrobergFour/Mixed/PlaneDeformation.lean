@@ -77,8 +77,8 @@ theorem ker_lowerRelationRestriction
     rw [sourceExact] at hy
     exact hy.2
 
-/-- The dimension identity in equation (4.4), stated first in terms of the
-two adjacent spaces of relations. -/
+/-- The dimension of the restricted relation space is the difference between
+the dimensions of the relation spaces in two adjacent degrees. -/
 theorem finrank_lowerRelationRestriction_add
     [FiniteDimensional K V] [FiniteDimensional K Vprev]
     (f : V →ₗ[K] W) (fprev : Vprev →ₗ[K] Wprev)

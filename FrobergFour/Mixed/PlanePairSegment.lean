@@ -3,7 +3,7 @@ module
 public import FrobergFour.Mixed.PlaneDimensionFormula
 public import FrobergFour.Mixed.RetainedPlaneSegment
 
-/-! The first two moving generators belong to the retained segment in Lemma 5.2. -/
+/-! The first two moving generators belong to the retained segment in Lemma 5.1. -/
 
 @[expose] public section
 

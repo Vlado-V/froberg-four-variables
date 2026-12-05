@@ -4,7 +4,7 @@ public import FrobergFour.PfaffianDeterminant
 public import FrobergFour.PfaffianCongruence
 public import FrobergFour.IncidencePrincipalPivot
 
-/- Reused from the earlier equal-degree Fröberg development by Vlado Vojdanovski. -/
+/- Author: Vlado Vojdanovski -/
 
 @[expose] public section
 

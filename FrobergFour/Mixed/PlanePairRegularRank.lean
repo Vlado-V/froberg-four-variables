@@ -38,7 +38,7 @@ private theorem complementary_cast {K A : Type*} [Field K] [CommRing A] [Algebra
 
 set_option maxHeartbeats 3500000 in
 set_option maxRecDepth 2048 in
-/-- The revised ordinary plane argument, in the fixed pair's product
+/-- The ordinary plane argument, in the fixed pair's product
 coordinates and with the algebraically independent retained pair. -/
 theorem planePair_ordinary_rank_of_regular_quotient {s m t : ℕ}
     (d : Fin 2 → ℕ) (e : Fin (s+2) → ℕ) (hm : m < s+2) (htwo : 2 ≤ t)

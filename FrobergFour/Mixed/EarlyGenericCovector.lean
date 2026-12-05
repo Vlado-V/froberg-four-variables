@@ -13,7 +13,6 @@ public import Mathlib.RingTheory.Flat.Equalizer
 The parameter field is the actual rational function field `K(z)`. Partial
 derivatives in the new variables recover the original family of functionals.
 Derivations of `K` also extend to this field while fixing every new variable.
-The proof is adapted from the earlier equal-degree Fröberg formalization.
 -/
 
 @[expose] public section

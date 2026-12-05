@@ -3,7 +3,7 @@ module
 public import FrobergFour.IncidenceChart
 public import Mathlib.LinearAlgebra.Vandermonde
 
-/- Reused from the earlier equal-degree Fröberg development by Vlado Vojdanovski. -/
+/- Author: Vlado Vojdanovski -/
 
 @[expose] public section
 

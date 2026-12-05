@@ -25,7 +25,7 @@ Corollary 2.2 describes the first Koszul homology of a general tuple. It
 vanishes in each degree where the quotient is nonzero. For four or more
 forms, its dimension in the first degree $T$ with nonpositive signed
 coefficient is exactly $-F(T)$.
-[Manuscript](paper/Froberg_conjecture_in_four_variables.pdf)
+[Paper on Hexagon](https://hexagonmath.org/2612.00504v2) · [PDF](paper/Froberg_conjecture_in_four_variables.pdf)
 
 The proof uses the point range (3.1) in §5. Away from that range,
 a regular annihilator gives the two-equation plane bound. In the curve case,

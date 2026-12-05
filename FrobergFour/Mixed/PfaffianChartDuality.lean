@@ -21,7 +21,7 @@ variable {K E : Type*} [Field K] [CharZero K] [Field E] [Algebra K E] {m : ℕ}
 
 /-- In the normalized point field the Pfaffian resolution gives the Hilbert dimensions
 in every degree, including negative degrees. At the socle cutoff these dimensions give
-surjectivity and the common residue functional for Appendix B.1. -/
+surjectivity and the common residue functional for Lemma B.1. -/
 theorem weightedPfaffian_affineChart_duality
     (B : Matrix (OddIndex m) (OddIndex m) (Poly K 4)) (hB : ∀ i j, B i j = -B j i)
     (e : OddIndex m → ℕ) (θ : ℕ) (h₄ : 4 ≤ θ) (hθ : ∀ i, e i ≤ θ)

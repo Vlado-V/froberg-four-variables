@@ -6,7 +6,7 @@ public import FrobergFour.Mixed.AffineChart
 public import FrobergFour.Mixed.QuotientGrading
 public import Mathlib.RingTheory.Ideal.Cotangent
 
-/-! The affine conormal kernel and relation evaluations in Appendix B.1. -/
+/-! The affine conormal kernel and relation evaluations in Lemma B.1. -/
 
 @[expose] public section
 

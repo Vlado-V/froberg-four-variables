@@ -2,7 +2,7 @@ module
 
 public import FrobergFour.IncidenceChartGluing
 
-/- Reused from the earlier equal-degree Fröberg development by Vlado Vojdanovski. -/
+/- Author: Vlado Vojdanovski -/
 
 @[expose] public section
 

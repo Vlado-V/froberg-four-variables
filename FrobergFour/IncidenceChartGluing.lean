@@ -6,7 +6,7 @@ public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 public import Mathlib.Algebra.Ring.Hom.InjSurj
 public import Mathlib.Tactic
 
-/- Reused from the earlier equal-degree Fröberg development by Vlado Vojdanovski. -/
+/- Author: Vlado Vojdanovski -/
 
 @[expose] public section
 

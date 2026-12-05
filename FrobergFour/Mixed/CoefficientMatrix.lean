@@ -4,9 +4,8 @@ public import FrobergFour.Mixed.Multiplication
 public import Mathlib.LinearAlgebra.Matrix.Rank
 public import Mathlib.LinearAlgebra.StdBasis
 
-/-! The universal multiplication matrix and its specialization to the actual
-degreewise linear map. The monomial-basis calculations are adapted from the
-earlier equal-degree Fröberg formalization's universal matrix bridge. -/
+/-! The universal multiplication matrix and its specialization to the
+degreewise multiplication map in the monomial bases. -/
 
 @[expose] public section
 

@@ -3,16 +3,15 @@ module
 public import FrobergFour.IncidenceReindex
 public import Mathlib.Algebra.MvPolynomial.Equiv
 
-/- Reused from the earlier equal-degree Fröberg development by Vlado Vojdanovski. -/
+/- Author: Vlado Vojdanovski -/
 
 @[expose] public section
 
 /-!
 The signed parameter repartition is an actual polynomial-ring isomorphism.
 
-The earlier independence proof needed only injectivity of the upper-entry
-reindexing. Here we prove surjectivity as well, so coefficient and quotient
-localizations can be transported through the full coordinate change.
+The upper-entry reindexing is bijective, so the coordinate change transports
+coefficient and quotient localizations.
 -/
 
 noncomputable section

@@ -4,7 +4,7 @@ public import FrobergFour.IncidencePfaffianChart
 public import Mathlib.RingTheory.Localization.Ideal
 public import Mathlib.RingTheory.MvPolynomial.Localization
 
-/- Reused from the earlier equal-degree Fröberg development by Vlado Vojdanovski. -/
+/- Author: Vlado Vojdanovski -/
 
 @[expose] public section
 

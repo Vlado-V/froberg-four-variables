@@ -2,7 +2,7 @@ module
 
 public import FrobergFour.Mixed.CrossColumnLift
 
-/-! The one-variable base of the rectangular cross-matrix construction in Appendix B.2. -/
+/-! The one-variable base of the rectangular cross-matrix construction. -/
 
 @[expose] public section
 
@@ -87,8 +87,8 @@ private theorem univariate_source_bound {I J : Type*} [Fintype I] [Fintype J]
   have hBj := sum_erase_add univ b (mem_univ j)
   omega
 
-/-- Appendix B.2 in one variable. The sum condition forces every source shift
-to lie below the degree, permitting the diagonal pure-power specialization. -/
+/-- In one variable the sum condition bounds every source shift by the target
+degree, permitting a diagonal pure-power specialization. -/
 theorem exists_univariate_matrix {I J : Type*} [Fintype I] [Fintype J]
     (a : I → ℕ) (b : J → ℕ) (t : ℕ) (hcard : Fintype.card I = Fintype.card J)
     (ha : ∀ i, a i ≤ 1) (ha0 : ∃ i, a i = 0) (hb : ∀ j, 1 ≤ b j)

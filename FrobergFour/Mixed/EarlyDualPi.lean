@@ -3,8 +3,7 @@ module
 public import Mathlib.LinearAlgebra.Dual.Lemmas
 public import Mathlib.LinearAlgebra.Dimension.Constructions
 
-/-! Duals and block diagonal linear maps for a finite dependent product.
-The identification of the dual adapts the earlier equal-degree Fröberg proof. -/
+/-! Duals and block diagonal linear maps for a finite dependent product. -/
 
 @[expose] public section
 

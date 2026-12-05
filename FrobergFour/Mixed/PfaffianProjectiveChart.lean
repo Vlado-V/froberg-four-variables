@@ -4,7 +4,7 @@ public import FrobergFour.Mixed.AffineChart
 public import FrobergFour.Mixed.PointChartEvaluation
 public import FrobergFour.Mixed.PfaffianConormal
 
-/-! The coefficient evaluation in Appendix B.1 on a projective point chart. -/
+/-! The coefficient evaluation in Lemma B.1 on a projective point chart. -/
 
 @[expose] public section
 

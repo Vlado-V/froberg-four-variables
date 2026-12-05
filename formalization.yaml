@@ -26,14 +26,11 @@ classification:
 sources:
   - title: "Fröberg’s conjecture in four variables"
     authors: ["Vlado Vojdanovski"]
-    id: "paper/Froberg_conjecture_in_four_variables.pdf"
+    id: "https://hexagonmath.org/2612.00504v2"
     type: "paper"
     relationship: "formalizes"
     location: "Theorem 1.1, page 1, Corollary 1.2, page 2, and Corollary 2.2, page 3. The proof uses Sections 2–6 and Appendices A–B."
-    note: >-
-      The public paper record is https://hexagonmath.org/2612.00504v2.
-      The manuscript included in this repository has SHA-256
-      cc33d74cebcd1b7d3c9848695c970ba0c5201b6bdbbb380a0e48280dfcb04b23.
+    note: "The published PDF is included in paper/ under CC BY 4.0."
   - title: "Thin algebras of embedding dimension three"
     authors: ["D. J. Anick"]
     id: "https://doi.org/10.1016/0021-8693(86)90076-1"
@@ -51,18 +48,11 @@ sources:
       to Anick.
 
 related_formalizations:
-  - id: "https://github.com/Vlado-V/equal-degree-froberg-four-variables/tree/0989a1aac9560cdca363580f0ebb0a74716f9a7e"
-    relationship: "builds-on"
-    note: >-
-      The earlier theorem takes all generator degrees equal. This development
-      reuses its Pfaffian, incidence, Koszul and matrix-rank code, and handles
-      the independently prescribed degrees in the present manuscript.
   - id: "https://github.com/Vlado-V/froberg-2d/tree/9f34ec2d32e0f4ec1928acb6f099d0d058bcd4ee"
     relationship: "builds-on"
     note: >-
-      This earlier development supplied polynomial-quotient and matrix-rank
-      helpers to the equal-degree project, including the rank-specialization
-      argument adapted in FrobergFour/Mixed/GenericRank.lean.
+      Source for polynomial-quotient and matrix-rank lemmas, including the
+      rank-specialization argument in FrobergFour/Mixed/GenericRank.lean.
   - id: "https://github.com/leanprover-community/mathlib4/tree/8accc04827c389e678c3ef83e623b402e7480394"
     relationship: "builds-on"
     note: >-
@@ -115,9 +105,8 @@ automation:
     - method: "agent"
       framework: "OpenAI Codex"
       tool_setup: >-
-        A coordinating Codex agent and parallel proof agents read the
-        manuscript, adapted earlier Lean code, wrote proofs and checked
-        individual declarations using the pinned Lean compiler.
+        Codex agents formalized the manuscript and checked the proofs with
+        the pinned Lean compiler.
 
 review:
   status: "self-assessed"

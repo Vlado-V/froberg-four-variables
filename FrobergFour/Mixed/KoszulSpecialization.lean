@@ -331,7 +331,7 @@ private theorem multiplication_pencil (f g : (i : Fin r) → Forms K n (d i))
     LinearMap.add_apply, LinearMap.smul_apply, add_mul, smul_mul_assoc,
     Finset.sum_add_distrib, Finset.smul_sum]
 
-/-- The first-order estimate in Appendix B.1 transfers directly to the
+/-- The first-order estimate in Lemma B.1 transfers directly to the
 genuine generic first Koszul homology. -/
 theorem genericFirstKoszulHomology_zero_of_firstOrder_rank [CharZero K]
     (f g : (i : Fin r) → Forms K n (d i)) (t : ℕ)

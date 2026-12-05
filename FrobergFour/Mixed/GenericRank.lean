@@ -5,9 +5,10 @@ public import Mathlib.Algebra.MvPolynomial.Funext
 public import Mathlib.RingTheory.Localization.Integer
 public import Mathlib.RingTheory.Localization.FractionRing
 
-/-! Polynomial matrix rank on a rational principal open. The compression and
-common-denominator lemmas come from `Froberg/MatrixRankSpecialization.lean` in
-the previous equal-degree Fröberg formalization by Vlado Vojdanovski. -/
+/-! Polynomial matrix rank on a rational principal open. The proof uses matrix
+compression and a common denominator for the entries.
+
+The compression and common-denominator lemmas are due to Vlado Vojdanovski. -/
 
 @[expose] public section
 

@@ -432,9 +432,9 @@ private theorem finrank_planeDenominatorMap_baseChange {L : Type*} [Field L] [Al
   exact FrobergFourMixed.matrix_rank_map_fieldHom f.toRingHom _
 
 set_option maxHeartbeats 600000 in
-/-- The dimension estimate of Lemma 5.2. This rank is the rank of the
-actual multiplication map modulo the numerator space, which agrees with
-the contraction rank when that space is the residue orthogonal. -/
+/-- The rank of multiplication modulo the numerator space bounds the
+transcendence degree of a normalized multiplier. When that space is the
+residue orthogonal, this rank equals the contraction rank. -/
 theorem trdeg_planeMultiplier_le [Fintype ι]
     [IsDomain (F ⊗[k] D)] [FiniteDimensional k D]
     (b : Basis ι k D) (P Q : Submodule k D) (x : F ⊗[k] D)
@@ -545,7 +545,7 @@ def planeContractionRank (P : ℤ → Submodule k D) (η : Module.Dual F (F ⊗[
   finrank F (residueContraction η x ((P (v : ℤ)).baseChange F)
     ((P ((t - v : ℕ) : ℤ)).baseChange F)).range
 
-/-- Lemma 5.2 in the dehomogenized section. The retained matrix represents
+/-- The full contraction ranks of Lemma 5.1 in the dehomogenized section. The retained matrix represents
 the two independent sets of annihilation conditions. Its rank is bounded
 below by the sum of the corresponding contraction ranks. -/
 theorem planePairContraction_full_through [Fintype ι] [IsDomain (F ⊗[k] D)]

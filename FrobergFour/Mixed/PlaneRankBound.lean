@@ -3,8 +3,8 @@ module
 public import FrobergFour.Mixed.PlaneInductionTuple
 public import FrobergFour.Mixed.GenericSectionDeformation
 
-/-! The remaining plane rank condition in Proposition 4.1, on the actual
-universal tuple and its graded coordinate restriction. -/
+/-! The plane rank condition for the universal tuple and its graded coordinate
+restriction in the deformation of Section 4. -/
 
 @[expose] public section
 

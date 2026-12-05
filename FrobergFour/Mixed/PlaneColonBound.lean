@@ -87,8 +87,9 @@ theorem loweredIdeal_le_coordinateColon (P Q : Ideal (Poly K (n + 1))) :
     exact (le_sup_right : Ideal.span {X 0} * Q ≤ P ⊔ (Ideal.span {X 0} * Q))
       (by simpa only [mul_comm p (X 0)] using h)
 
-/-- Equation (4.2) for actual homogeneous polynomial ideals. Here P contains
-the base and retained generators and Q contains the lowered generators. -/
+/-- The Hilbert function after plane specialization is bounded by those of
+the lowered quotient and the retained plane section. Here P contains the base
+and retained generators and Q contains the lowered generators. -/
 theorem hilbertFunction_planeSpecialization_bound (P Q : Ideal (Poly K (n + 1)))
     (hP : P.IsHomogeneous (Forms K (n + 1)))
     (hQ : Q.IsHomogeneous (Forms K (n + 1))) (t : ℕ) :
@@ -129,7 +130,7 @@ theorem degreeIdeal_coordinateRaisedForms {q : ℕ} (e : Fin q → ℕ)
   · rintro ⟨_, ⟨j, rfl⟩, rfl⟩
     exact ⟨j, rfl⟩
 
-/-- Equation (4.2) for the concatenated retained and lowered families. -/
+/-- The plane-specialization bound for the concatenated retained and lowered families. -/
 theorem hilbertFunction_planeSpecialization_bound_of_forms {p q : ℕ} {d : Fin p → ℕ}
     {e : Fin q → ℕ}
     (f : ∀ i, Forms K (n + 1) (d i)) (g : ∀ j, Forms K (n + 1) (e j)) (t : ℕ) :

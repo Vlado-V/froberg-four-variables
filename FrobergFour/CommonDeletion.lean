@@ -3,7 +3,7 @@ module
 public import FrobergFour.Toeplitz
 public import Mathlib.LinearAlgebra.Isomorphisms
 
-/-! The balanced split witness in Section 7 of revision d3706ec3. -/
+/-! A balanced split witness built from two cubic Toeplitz blocks. -/
 
 @[expose] public section
 
@@ -401,7 +401,7 @@ def appendedSplitEquiv (p q h : ℕ) (hb : Balanced p q) (F : Fin h → Row p q 
   (appendedEquiv K p q h F).trans
     (Submodule.Quotient.equiv _ _ (cokernelEquiv K p q hb) (map_extraRelations K p q h hb F))
 
-/-- The fixed appended column `ell_i U_(r_i)` of Section 7.3. -/
+/-- The fixed appended column `ell_i U_(r_i)`. -/
 def rowColumns (p q h : ℕ) (ell : Fin h → Ring K) (r : Fin h → Fin p) :
     Fin h → Row p q → Ring K :=
   fun j => ell j • Pi.single (Sum.inl (r j)) 1

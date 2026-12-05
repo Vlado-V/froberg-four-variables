@@ -7,8 +7,7 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 
 /-! Strong Lefschetz for monomial complete intersections with arbitrary
-coordinate exponents, using the exact raising–lowering commutator. The
-operator proof is adapted from the earlier equal-degree formalization. -/
+coordinate exponents, using the exact raising–lowering commutator. -/
 
 @[expose] public section
 

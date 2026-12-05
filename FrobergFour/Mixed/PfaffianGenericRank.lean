@@ -151,8 +151,7 @@ theorem weightedBlock_no_rank_drop (r s : ℕ) (a : EntryIndex r s → E)
   have hc := weightedBlock_residual_card_le_coordinates r s a ha tail x p hr
   simp at hc
 
-/-- Complete the chosen principal index set to a partition. This equivalence
-is reused from the earlier equal-degree Fröberg development. -/
+/-- Complete the chosen principal index set to a partition. -/
 theorem completePrincipalPartition {r n : ℕ} (a : Fin r → Fin n)
     (ha : Function.Injective a) :
     ∃ e : Fin (r + (n-r)) ≃ Fin n,

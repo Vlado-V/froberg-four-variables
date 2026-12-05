@@ -6,7 +6,7 @@ public import FrobergFour.Mixed.PfaffianGeometryRelationKernel
 public import FrobergFour.Mixed.PfaffianGeometryRegularTriples
 public import FrobergFour.Mixed.PfaffianProjectiveChart
 
-/-! The Pfaffian specialization of Appendix B.1 at the tested degree. -/
+/-! The Pfaffian specialization of Lemma B.1 at the tested degree. -/
 
 @[expose] public section
 

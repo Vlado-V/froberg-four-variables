@@ -7,9 +7,8 @@ public import Mathlib.LinearAlgebra.Matrix.Rank
 /-! # First-order rank increase
 
 This is the determinant argument in Proposition 4.2 and Appendix B of the paper.
-The block calculation follows the earlier equal-degree formalization's
-`FrobergFour.RankDeformation`. Coordinates are chosen using the image of the constant
-map and the image of the induced map from its kernel to its cokernel.
+The block calculation uses coordinates adapted to the image of the constant map
+and the image of the induced map from its kernel to its cokernel.
 -/
 
 @[expose] public section

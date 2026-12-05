@@ -56,7 +56,7 @@ theorem prediction_eq_toNat_of_priorPositive {n r : ℕ} {d : Fin r → ℕ} {t 
     rw [predictedHilbertFunction, positiveTruncation_zero_of_nonpositive le_rfl hnonpos]
     exact (Int.toNat_of_nonpos hnonpos).symm
 
-/-- Lemma 2.2 of the paper. At a tested degree up to the first nonpositive
+/-- Lemma 2.3 of the paper. At a tested degree up to the first nonpositive
 coefficient, a generator of degree at least that test degree can be handled
 by induction on the total generator degree. -/
 theorem genericHilbertFunction_test_degree_of_prune {n r : ℕ} (hn : 0 < n)

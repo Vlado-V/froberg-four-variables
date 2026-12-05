@@ -16,7 +16,7 @@ open FrobergFour.Mixed PlaneInductionTuple
 
 set_option maxHeartbeats 1000000 in
 set_option maxRecDepth 4096 in
-/-- Independent retained coordinates give the revised ordinary plane rank
+/-- Independent retained coordinates give the ordinary plane rank
 on the same lowered tuple used in the Hilbert induction. -/
 theorem planePair_ordinary_rank_via_regular_quotient {s m t : ℕ}
     (d : Fin 2 → ℕ) (e : Fin (s+2) → ℕ) (hm : m < s+2) (htwo : 2 ≤ t)
@@ -36,7 +36,7 @@ theorem planePair_ordinary_rank_via_regular_quotient {s m t : ℕ}
     pick.sigmaMap (fun i => Function.Embedding.refl (Fin (C.dim (a (pick i)))))
   exact hind.comp E E.injective
 
-/-- The revised ordinary plane argument gives the required bound in the
+/-- The ordinary plane argument gives the required bound in the
 original degree, with the same maximal retained prefix. -/
 theorem planePair_ordinary_upper_via_regular_quotient {s m t : ℕ}
     (d : Fin 2 → ℕ) (e : Fin (s+2) → ℕ) (hm : m < s+2)

@@ -7,9 +7,8 @@ public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 public import Mathlib.RingTheory.Ideal.Operations
 import Lean.Elab.Tactic.Omega
 
-/-! The degreewise multiplication map presents the actual homogeneous quotient.
-The homogeneous projection argument is adapted from the earlier equal-degree
-Fröberg formalization. -/
+/-! Homogeneous projection identifies the cokernel of the degreewise
+multiplication map with the corresponding graded piece of the quotient. -/
 
 @[expose] public section
 
