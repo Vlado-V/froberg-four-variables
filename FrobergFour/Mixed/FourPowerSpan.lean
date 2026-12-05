@@ -98,6 +98,57 @@ private theorem fromStandard_linearSum (K : Type*) [Field K] [CharZero K] :
   simp [linearSum, Fin.sum_univ_three, fromStandard, binaryQuadraticDirections]
   linear_combination -(X 0 + X 2) * htwo
 
+private theorem image_power_mem {R S : Type*} [CommSemiring R] [CommSemiring S]
+    (φ : R →+* S) (J : Ideal S) {x : R} {a b : S} (n : ℕ)
+    (h : φ x = a * b) (hmem : b ^ n ∈ J) : φ (x ^ n) ∈ J := by
+  rw [map_pow, h, mul_pow]
+  exact J.mul_mem_left _ hmem
+
+private theorem span_le_comap_of_gen {R S : Type*} [CommSemiring R] [CommSemiring S]
+    (φ : R →+* S) (J : Ideal S) (s : Set R)
+    (h : ∀ x ∈ s, φ x ∈ J) : Ideal.span s ≤ J.comap φ :=
+  Ideal.span_le.mpr (fun x hx => Ideal.mem_comap.mpr (h x hx))
+
+private theorem transport_mem {R S : Type*} [CommSemiring R] [CommSemiring S]
+    (φ : R →+* S) (I : Ideal R) (J : Ideal S) {x : R}
+    (h : I ≤ J.comap φ) (hx : x ∈ I) : φ x ∈ J :=
+  Ideal.mem_comap.mp (h hx)
+
+private def standardScalars (K : Type*) [Field K] (i : Fin 3) : K :=
+  ![1, 1, -(2 : K)⁻¹] i
+
+private theorem fromStandard_X (K : Type*) [Field K] (i : Fin 3) :
+    fromStandard K (X i) =
+      C (standardScalars K i) * binaryQuadraticDirections K i.castSucc := by
+  fin_cases i <;> simp [fromStandard, standardScalars, binaryQuadraticDirections]
+
+private def directionsIdeal (K : Type*) [Field K] (e : Fin 4 → ℕ) : Ideal (Poly K 3) :=
+  Ideal.span (Set.range (fun i => binaryQuadraticDirections K i ^ e i))
+
+private theorem generator_mem_directionsIdeal (K : Type*) [Field K] (e : Fin 4 → ℕ)
+    (i : Fin 4) : binaryQuadraticDirections K i ^ e i ∈ directionsIdeal K e :=
+  Ideal.subset_span (Set.mem_range_self i)
+
+private theorem standard_ideal_le (K : Type*) [Field K] [CharZero K] (e : Fin 4 → ℕ) :
+    Ideal.span {linearSum K 3 ^ e 3} ⊔ ideal K (fun i : Fin 3 => e i.castSucc) ≤
+      (directionsIdeal K e).comap (fromStandard K).toRingHom := by
+  apply sup_le
+  · apply span_le_comap_of_gen
+    rintro x hx
+    obtain rfl := Set.mem_singleton_iff.mp hx
+    exact image_power_mem (fromStandard K).toRingHom (directionsIdeal K e) (e 3)
+      (fromStandard_linearSum K) (generator_mem_directionsIdeal K e 3)
+  · unfold ideal
+    apply span_le_comap_of_gen
+    rintro x ⟨i, rfl⟩
+    exact image_power_mem (fromStandard K).toRingHom (directionsIdeal K e) (e i.castSucc)
+      (fromStandard_X K i) (generator_mem_directionsIdeal K e i.castSucc)
+
+private theorem toStandard_homogeneous (K : Type*) [Field K] {t : ℕ}
+    (f : Forms K 3 t) : (toStandard K f.val).IsHomogeneous t := by
+  simpa only [toStandard, one_mul] using f.property.aeval
+    (toStandardCoordinates K) (toStandardCoordinates_homogeneous K)
+
 /-- Four powers of the explicit quadratic evaluation directions span the
 entire degree t under the bound used in the raising step of B.3. -/
 theorem binary_quadratic_four_powers_span (K : Type*) [Field K] [CharZero K]
@@ -107,42 +158,14 @@ theorem binary_quadratic_four_powers_span (K : Type*) [Field K] [CharZero K]
       Ideal.span (Set.range (fun i => binaryQuadraticDirections K i ^ e i)) := by
   let d : Fin 3 → ℕ := fun i => e i.castSucc
   let k := e 3
-  let J := Ideal.span (Set.range (fun i => binaryQuadraticDirections K i ^ e i))
   have hsum : (∑ i, d i) + k ≤ 2 * t + 2 := by
     simpa [d, k, Fin.sum_univ_three, Fin.sum_univ_four] using hs
-  have hle : Ideal.span {linearSum K 3 ^ k} ⊔ ideal K d ≤
-      J.comap (fromStandard K).toRingHom := by
-    apply sup_le
-    · apply Ideal.span_le.mpr
-      intro f hf
-      obtain rfl := Set.mem_singleton_iff.mp hf
-      change fromStandard K (linearSum K 3 ^ k) ∈ J
-      rw [map_pow, fromStandard_linearSum, mul_pow]
-      exact J.mul_mem_left _ (Ideal.subset_span ⟨3, rfl⟩)
-    · apply Ideal.span_le.mpr
-      rintro f ⟨i, rfl⟩
-      change fromStandard K ((X i) ^ d i) ∈ J
-      rw [map_pow]
-      fin_cases i
-      · apply Ideal.subset_span
-        refine ⟨0, ?_⟩
-        simp [fromStandard, binaryQuadraticDirections, d]
-      · apply Ideal.subset_span
-        refine ⟨1, ?_⟩
-        simp [fromStandard, binaryQuadraticDirections, d]
-      · have hh : fromStandard K (X (2 : Fin 3)) =
-            -C ((2 : K)⁻¹) * binaryQuadraticDirections K 2 := by
-          simp [fromStandard, binaryQuadraticDirections]
-        change fromStandard K (X (2 : Fin 3)) ^ d 2 ∈ J
-        rw [hh, mul_pow]
-        exact J.mul_mem_left _ (Ideal.subset_span ⟨2, rfl⟩)
   intro f
-  let p : Forms K 3 t := ⟨toStandard K f.val, by
-    change (toStandard K f.val).IsHomogeneous t
-    simpa only [toStandard, one_mul] using f.property.aeval
-      (toStandardCoordinates K) (toStandardCoordinates_homogeneous K)⟩
+  let p : Forms K 3 t := ⟨toStandard K f.val, toStandard_homogeneous K f⟩
   have hp := standard_four_powers_span K d k t (fun i => he i.castSucc) hsum p
-  have hq : fromStandard K (toStandard K f.val) ∈ J := hle hp
+  have hq := transport_mem (fromStandard K).toRingHom
+    _ _ (standard_ideal_le K e) hp
+  change fromStandard K (toStandard K f.val) ∈ directionsIdeal K e at hq
   rwa [fromStandard_toStandard] at hq
 
 end FrobergFourMixed.FourPowerSpan
