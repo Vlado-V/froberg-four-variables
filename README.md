@@ -27,7 +27,7 @@ forms, its dimension in the first degree $T$ with nonpositive signed
 coefficient is exactly $-F(T)$.
 [Manuscript](paper/Froberg_conjecture_in_four_variables.pdf)
 
-The proof uses the revised point range (3.1) in §5. Away from that range,
+The proof uses the point range (3.1) in §5. Away from that range,
 a regular annihilator gives the two-equation plane bound. In the curve case,
 Lemma 6.2 bounds the contraction loss for all permitted numbers of retained
 forms. [Point range](FrobergFour/Mixed/PointRange.lean) · [Regular-annihilator bound](FrobergFour/Mixed/PlanePairRegularRank.lean) · [Curve bound](FrobergFour/Mixed/CurveNumerics.lean)
