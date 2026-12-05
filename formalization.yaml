@@ -31,7 +31,8 @@ sources:
     relationship: "formalizes"
     location: "Theorem 1.1, page 1, Corollary 1.2, page 2, and Corollary 2.2, page 3. The proof uses Sections 2–6 and Appendices A–B."
     note: >-
-      The included manuscript has SHA-256
+      The public paper record is https://hexagonmath.org/2612.00504v2.
+      The manuscript included in this repository has SHA-256
       cc33d74cebcd1b7d3c9848695c970ba0c5201b6bdbbb380a0e48280dfcb04b23.
   - title: "Thin algebras of embedding dimension three"
     authors: ["D. J. Anick"]
@@ -106,8 +107,8 @@ alignment:
       status: "proved"
 fidelity:
   divergences: >-
-    LEAN_ERRATA.md describes the fourth-weight hypothesis in the revised
-    Appendix B.2 and the use of Nenashev’s proof of the three-variable result.
+    LEAN_ERRATA.md describes the length-one and length-two cases of Lemma 4.3
+    used in the proof and the use of Nenashev’s proof of the three-variable result.
 
 automation:
   methods:
