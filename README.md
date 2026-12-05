@@ -6,7 +6,7 @@ general homogeneous forms of arbitrary prescribed positive degrees $d_i$.
 The formula is
 
 $$
-\operatorname{Hilb}_{S/(f_1,\ldots,f_r)}(z)
+\mathrm{Hilb}_{S/(f_1,\ldots,f_r)}(z)
 =\left[\frac{\prod_i(1-z^{d_i})}{(1-z)^4}\right]_+.
 $$
 
