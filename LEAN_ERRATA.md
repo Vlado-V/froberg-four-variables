@@ -17,6 +17,14 @@ four-variable proof uses lengths one and two. Lean treats those cases by
 computing ranks of the equations defining the annihilator.
 [One annihilator](FrobergFour/Mixed/OneAnnihilatorIncidence.lean) · [Two annihilators](FrobergFour/Mixed/CurveIncidenceBounds.lean)
 
+## The rank comparisons in §§6–7
+
+The revised manuscript uses Lemma 5.3 on two successive linear sections to
+obtain the rank bounds in the two plane arguments. The Lean proof obtains
+the comparisons from first-half monotonicity of ternary apolar Hilbert
+functions, proved by induction using a binary coordinate section.
+[Monotonicity proof](FrobergFour/Mixed/ApolarMonotonicity.lean)
+
 ## The three-variable input in §2
 
 The manuscript cites Anick’s theorem for three variables. Lean proves that

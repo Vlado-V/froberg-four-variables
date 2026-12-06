@@ -97,8 +97,9 @@ alignment:
 fidelity:
   divergences: >-
     LEAN_ERRATA.md describes the graded matrix model of the rank-three
-    section in Section 4, the cases of Lemma 5.2 used in the proof, and the
-    use of Nenashev’s proof of the three-variable result.
+    section in Section 4, the cases of Lemma 5.2 used in the proof, the
+    alternative to the two-linear-section comparisons from Lemma 5.3,
+    and the use of Nenashev’s proof of the three-variable result.
 
 automation:
   methods:
