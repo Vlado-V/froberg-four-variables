@@ -21,25 +21,27 @@ complete intersection in $r\geq 4$ variables to a general four-dimensional
 linear subspace. Its Lean statement gives a nonempty rational principal open
 in the joint space of equation coefficients and linear embeddings.
 
-Corollary 2.2 describes the first Koszul homology of a general tuple. It
+Corollary 7.3 describes the first Koszul homology of a general tuple. It
 vanishes in each degree where the quotient is nonzero. For four or more
 forms, its dimension in the first degree $T$ with nonpositive signed
 coefficient is exactly $-F(T)$.
-[Paper on Hexagon](https://hexagonmath.org/2612.00504v2) · [PDF](paper/Froberg_conjecture_in_four_variables.pdf)
+[Manuscript PDF](paper/Froberg_conjecture_in_four_variables.pdf)
 
-The proof uses the point range (3.1) in §5. Away from that range,
-a regular annihilator gives the two-equation plane bound. In the curve case,
-Lemma 6.2 bounds the contraction loss for all permitted numbers of retained
-forms. [Point range](FrobergFour/Mixed/PointRange.lean) · [Regular-annihilator bound](FrobergFour/Mixed/PlanePairRegularRank.lean) · [Curve bound](FrobergFour/Mixed/CurveNumerics.lean)
+The proof reduces the Hilbert series to two degrees. The middle-degree
+argument constructs a point scheme from a section of a rank-three kernel and
+lifts conormal relations before computing the first variation. The other
+ranges use plane sections and annihilator estimates.
+[Rank-three argument](FrobergFour/Mixed/RankThreeMiddleDegree.lean) · [Plane point range](FrobergFour/Mixed/PointRange.lean) · [Curve bound](FrobergFour/Mixed/CurveNumerics.lean)
 
 ## Lean entry points
 
 - `FrobergFour.main_result`, `FrobergFour.corollary_1_2`, and
-  `FrobergFour.corollary_2_2` are the library entry points. [FrobergFour.lean](FrobergFour.lean)
+  `FrobergFour.corollary_7_3` are the library entry points.
+  [FrobergFour.lean](FrobergFour.lean)
 - `FrobergFourChallenge.main_result` is the declaration selected for comparison.
   The Challenge states Theorem 1.1 and the Solution supplies its proof.
   [Challenge.lean](Challenge.lean) · [Solution.lean](Solution.lean) · [comparator.json](comparator.json)
-- The formalization notes explain the Lean proof of the three-variable input. [LEAN_ERRATA.md](LEAN_ERRATA.md)
+- The formalization notes explain how the geometric and three-variable arguments are represented in Lean. [LEAN_ERRATA.md](LEAN_ERRATA.md)
 
 ## Build and compare
 

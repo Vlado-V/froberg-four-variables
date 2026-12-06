@@ -12,7 +12,7 @@ project:
     the rationals gives the formula in every degree over every field of
     characteristic zero. Corollary 1.2 gives the formula for general
     four-dimensional linear sections of general homogeneous complete
-    intersections. Corollary 2.2 gives the vanishing of first Koszul homology
+    intersections. Corollary 7.3 gives the vanishing of first Koszul homology
     where the quotient is nonzero and its dimension at the first nonpositive
     coefficient for four or more forms.
   authors: ["Vlado Vojdanovski"]
@@ -26,11 +26,10 @@ classification:
 sources:
   - title: "Fröberg’s conjecture in four variables"
     authors: ["Vlado Vojdanovski"]
-    id: "https://hexagonmath.org/2612.00504v2"
     type: "paper"
     relationship: "formalizes"
-    location: "Theorem 1.1, page 1, Corollary 1.2, page 2, and Corollary 2.2, page 3. The proof uses Sections 2–6 and Appendices A–B."
-    note: "The published PDF is included in paper/ under CC BY 4.0."
+    location: "Theorem 1.1, Corollary 1.2, and Corollary 7.3. The proof uses Sections 2–7 and Appendix A."
+    note: "The rank-three manuscript is bundled at paper/Froberg_conjecture_in_four_variables.pdf."
   - title: "Thin algebras of embedding dimension three"
     authors: ["D. J. Anick"]
     id: "https://doi.org/10.1016/0021-8693(86)90076-1"
@@ -77,7 +76,7 @@ status:
       file: "FrobergFour.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
-    - declaration: "FrobergFour.corollary_2_2"
+    - declaration: "FrobergFour.corollary_7_3"
       file: "FrobergFour.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -91,14 +90,15 @@ alignment:
       lean: "FrobergFour.corollary_1_2"
       module: "FrobergFour.lean"
       status: "proved"
-    - source: "Corollary 2.2"
-      lean: "FrobergFour.corollary_2_2"
+    - source: "Corollary 7.3"
+      lean: "FrobergFour.corollary_7_3"
       module: "FrobergFour.lean"
       status: "proved"
 fidelity:
   divergences: >-
-    LEAN_ERRATA.md describes the length-one and length-two cases of Lemma 4.3
-    used in the proof and the use of Nenashev’s proof of the three-variable result.
+    LEAN_ERRATA.md describes the graded matrix model of the rank-three
+    section in Section 4, the cases of Lemma 5.2 used in the proof, and the
+    use of Nenashev’s proof of the three-variable result.
 
 automation:
   methods:
@@ -109,4 +109,7 @@ automation:
         the pinned Lean compiler.
 
 review:
-  status: "self-assessed"
+  status: "agent-reviewed"
+  notes: >-
+    Codex checked the Lean statements against the manuscript and ran the
+    pinned Lean build, axiom audit, and local kernel replay.
